@@ -99,7 +99,10 @@ body {
     0 32px 80px rgba(0,0,0,0.8),
     0 0 120px rgba(95,188,255,0.08);
   animation: hero-in 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
-  overflow: hidden;
+  /* scrolls inside itself when taller than the screen (it is, since the Hub's advert video went in, 27 Nov 2026) */
+  max-height: 92svh;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 @keyframes hero-in {
@@ -729,6 +732,9 @@ a.hero-app:hover { background: rgba(95,188,255,0.10); border-color: rgba(95,188,
     <p class="hero-body">
       Holmstead is the hub that ties the suite together — one launcher, one account, one wallet of earned credits shared across every app. Talk to Holm to capture a reminder, log a task, or catch up on your day across the whole suite; open the individual app — Waystead, Bubblestead, Broodstead and the rest — when you want the full experience. Your single point of communication into a suite where every app still stands on its own.
     </p>
+    <!-- The Hub's phone advert (George, 27 Nov 2026: put the phone adverts on the pop-ups). Same tap-to-play video and
+         always-on button band as the app pop-ups' videos. -->
+    <div class="modal-video-wrap"><video class="modal-video" src="videos/holmstead-ad.mp4" poster="images/holmstead-ad-poster.jpg" controls playsinline preload="none" aria-label="Holmstead Hub ad, 22 seconds, with sound"></video><div class="modal-video-cta"><a href="/holmstead/" style="--cta:#5FBCFF;color:#0A0A0A">Open in your browser →</a></div></div>
     <a class="hero-open-web" id="hero-open-web" href="/holmstead/">Open Holmstead in your browser →</a>
     <div class="hero-divider"></div>
     <div class="hero-apps">
@@ -992,7 +998,7 @@ const APPS = [
     img: 'images/broodstead.png',
     color: '#66549E',
     demoUrl: '/demo/broodstead/',
-    video: { src: 'videos/broodstead-ad.mp4', poster: 'images/broodstead-ad-poster.jpg', label: 'Broodstead ad, 40 seconds, with sound' },
+    video: { src: 'videos/broodstead-ad.mp4', poster: 'images/broodstead-ad-poster.jpg', label: 'Broodstead ad, 27 seconds, with sound' },
     orbit: { rx: 195, ry: 235, speed: 0.00018, phase: 3.7, wsx: 0.00006, wsy: 0.00008, wp: 3.5 },
   },
   {
@@ -1003,7 +1009,7 @@ const APPS = [
     img: 'images/healstead.png',
     color: '#B6375F',
     demoUrl: '/demo/healstead/',
-    video: { src: 'videos/healstead-ad.mp4', poster: 'images/healstead-ad-poster.jpg', label: 'Healstead ad, 40 seconds, with sound' },
+    video: { src: 'videos/healstead-ad.mp4', poster: 'images/healstead-ad-poster.jpg', label: 'Healstead ad, 23 seconds, with sound' },
     orbit: { rx: 280, ry: 140, speed: 0.00014, phase: 5.2, wsx: 0.00010, wsy: 0.00007, wp: 5.0 },
   },
   {
@@ -1025,6 +1031,7 @@ const APPS = [
     img: 'images/studystead.png',
     color: '#2BB7A9',
     demoUrl: '/demo/gradestead/',
+    video: { src: 'videos/gradestead-ad.mp4', poster: 'images/gradestead-ad-poster.jpg', label: 'Gradestead ad, 18 seconds, with sound' },
     orbit: { rx: 240, ry: 180, speed: 0.00025, phase: 6.0, wsx: 0.00008, wsy: 0.00009, wp: 0.9 },
   },
   {
